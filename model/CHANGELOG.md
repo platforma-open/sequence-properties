@@ -1,5 +1,7 @@
 # @platforma-open/MiLaboratories.sequence-properties.model
 
+## 1.8.8
+
 ## 1.8.7
 
 ## 1.8.6
