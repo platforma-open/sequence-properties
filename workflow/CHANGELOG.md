@@ -1,5 +1,11 @@
 # @platforma-open/MiLaboratories.sequence-properties.workflow
 
+## 1.8.9
+
+### Patch Changes
+
+- b13f902: Update workflow SDK
+
 ## 1.8.8
 
 ### Patch Changes
