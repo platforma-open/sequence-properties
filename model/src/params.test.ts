@@ -1,6 +1,11 @@
 import type { BlockParams } from "@platforma-open/milaboratories.sequence-properties.kind";
-import type { PlRef } from "@platforma-sdk/model";
-import { createPlDataTableStateV2 } from "@platforma-sdk/model";
+import type { PlDataTableStateV2, PlRef, PTableColumnId } from "@platforma-sdk/model";
+import {
+  canonicalizeJson,
+  createDefaultPTableParams,
+  createGlobalPObjectId,
+  createPlDataTableStateV2,
+} from "@platforma-sdk/model";
 import { describe, expect, it } from "vitest";
 import { blockDataModel } from "./dataModel";
 import { applyParams, templateParams } from "./params";
@@ -20,25 +25,28 @@ const subset = ref("labeling1", "pl7.app/subset/selected");
 // A block in use: input and subset picked, a table column hidden, the plots configured, a custom label.
 function filled(): BlockData {
   // A table the user has looked at: a cached grid state for its source, a hidden column.
-  const tableState = {
-    version: 9,
+  const hydrophobicity: PTableColumnId = {
+    type: "column",
+    id: createGlobalPObjectId("properties", "hydrophobicity"),
+  };
+  const tableState: PlDataTableStateV2 = {
+    ...createPlDataTableStateV2(),
     stateCache: [
       {
         sourceId: "source1",
-        gridState: { columnVisibility: { hiddenColIds: ["col1"] } },
+        gridState: {
+          columnVisibility: { hiddenColIds: [canonicalizeJson<PTableColumnId>(hydrophobicity)] },
+        },
+        sorting: null,
+        hiddenColIds: [hydrophobicity],
         sheetsState: [],
         filtersState: null,
+        defaultFiltersState: null,
         searchString: "",
       },
     ],
-    pTableParams: {
-      sourceId: "source1",
-      hiddenColIds: ["col1"],
-      filters: null,
-      defaultFilters: null,
-      sorting: null,
-    },
-  } as unknown as BlockData["tableState"];
+    pTableParams: { ...createDefaultPTableParams(), sourceId: "source1" },
+  };
   return {
     ...defaults(),
     inputAnchor: peptides,
@@ -51,7 +59,7 @@ function filled(): BlockData {
       template: "dots",
       currentTab: "axes",
       layersSettings: { dots: { dotFill: "#ff0000" } },
-    } as BlockData["graphStateScatter"],
+    },
     graphStateHistogram: {
       title: "Charge histogram",
       template: "bins",
