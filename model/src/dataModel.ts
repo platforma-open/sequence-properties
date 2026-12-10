@@ -47,12 +47,9 @@ export const blockDataModel = new DataModelBuilder({ kind })
   // interim-deployed value; missing fields default to "".
   .migrate<BlockDataV2_1>("Ver_2026_05_18", migrateV2toV2_1)
   .migrate<BlockData>("Ver_2026_11_06", migrateV2_1toV3)
-  // `params` carries the kind's init-params contract, and is undefined when the
-  // block is created outside a template. `inputAnchor` and `filterRef` are the
-  // only fields a creator supplies; everything else is view state that always defaults.
-  .init(({ params }) => ({
-    inputAnchor: params?.inputAnchor,
-    filterRef: params?.filterRef,
+  // Defaults only: the model declares `applyParams`, so data from the kind's params is
+  // `applyParams(defaults, params)` and `init` is never called with them.
+  .init(() => ({
     tableState: createPlDataTableStateV2(),
     customBlockLabel: "",
     subtitleLabel: "",

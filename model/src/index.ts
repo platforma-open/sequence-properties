@@ -18,6 +18,7 @@ import {
 } from "@platforma-sdk/model";
 import { blockDataModel } from "./dataModel";
 import { resolveSubtitle, resolveTraceLabel } from "./label";
+import { applyParams, templateParams } from "./params";
 import type { BlockArgs, WorkflowInfo } from "./types";
 
 export type * from "@milaboratories/helpers";
@@ -48,10 +49,8 @@ export const platforma = BlockModelV3.create({ dataModel: blockDataModel, kind }
       }),
     };
   })
-  // Inverse of the kind's init-params contract: the same fields `init`
-  // consumes. The label fields and the table / plot states stay out — they are
-  // view state, not configuration a template carries.
-  .templateParams((data) => ({ inputAnchor: data.inputAnchor, filterRef: data.filterRef }))
+  .templateParams(templateParams)
+  .applyParams(applyParams)
   // Datasets, each with its subset columns (e.g. Repertoire Labeling labels) as filters.
   .output(
     "inputOptions",
