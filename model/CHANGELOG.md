@@ -1,5 +1,15 @@
 # @platforma-open/MiLaboratories.sequence-properties.model
 
+## 1.9.0
+
+### Minor Changes
+
+- 2d63eea: Declare `applyParams`, the inverse of `templateParams`: it writes the input dataset and subset from params onto the block's data and keeps the plot settings and custom label.
+
+### Patch Changes
+
+- 3846b3e: Update the block SDK to 1.97.
+
 ## 1.8.9
 
 ## 1.8.8

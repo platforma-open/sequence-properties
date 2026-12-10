@@ -1,5 +1,13 @@
 # @platforma-open/MiLaboratories.sequence-properties.test
 
+## 1.1.23
+
+### Patch Changes
+
+- Updated dependencies [2d63eea]
+- Updated dependencies [3846b3e]
+  - @platforma-open/milaboratories.sequence-properties.model@1.9.0
+
 ## 1.1.22
 
 ### Patch Changes

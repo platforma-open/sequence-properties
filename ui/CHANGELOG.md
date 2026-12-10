@@ -1,5 +1,14 @@
 # @platforma-open/MiLaboratories.sequence-properties.ui
 
+## 1.9.0
+
+### Patch Changes
+
+- 3846b3e: Update the block SDK to 1.97.
+- Updated dependencies [2d63eea]
+- Updated dependencies [3846b3e]
+  - @platforma-open/milaboratories.sequence-properties.model@1.9.0
+
 ## 1.8.9
 
 ### Patch Changes

@@ -1,5 +1,7 @@
 # @platforma-open/MiLaboratories.sequence-properties.workflow
 
+## 1.9.0
+
 ## 1.8.9
 
 ### Patch Changes
